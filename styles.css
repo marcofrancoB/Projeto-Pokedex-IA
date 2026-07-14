@@ -1,0 +1,730 @@
+:root {
+  --bg: #07111f;
+  --bg-soft: #0f1c33;
+  --panel: rgba(255, 255, 255, 0.1);
+  --panel-strong: rgba(255, 255, 255, 0.16);
+  --text: #f6f7fb;
+  --muted: #adc2e5;
+  --accent: #ffcc01;
+  --accent-2: #f45d22;
+  --accent-3: #3c6db6;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+  --border: rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="light"] {
+  --bg: #f5f7ff;
+  --bg-soft: #ffffff;
+  --panel: rgba(255, 255, 255, 0.8);
+  --panel-strong: rgba(255, 255, 255, 0.95);
+  --text: #13233b;
+  --muted: #51627c;
+  --accent: #ff4d4d;
+  --accent-2: #f7a600;
+  --accent-3: #3c6db6;
+  --shadow: 0 14px 35px rgba(19, 35, 59, 0.15);
+  --border: rgba(19, 35, 59, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #c3e4ff 0%, #6aa0e3 42%, #143860 100%);
+  min-height: 100vh;
+  transition: background 220ms ease, color 220ms ease;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.18) 0%, transparent 40%),
+    radial-gradient(circle at 20% 84%, rgba(255,255,255,0.16), transparent 8%),
+    radial-gradient(circle at 42% 78%, rgba(255,255,255,0.14), transparent 10%),
+    radial-gradient(circle at 70% 82%, rgba(255,255,255,0.12), transparent 12%);
+}
+
+body::after {
+  background-image:
+    linear-gradient(180deg, transparent 62%, rgba(8, 39, 90, 0.4) 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' fill='transparent'/%3E%3Cpolygon points='12,110 30,70 48,110' fill='%23ffffff' opacity='0.08'/%3E%3Cpolygon points='40,110 58,66 76,110' fill='%23ffffff' opacity='0.08'/%3E%3Cpolygon points='72,110 90,64 108,110' fill='%23ffffff' opacity='0.08'/%3E%3Cpolygon points='102,110 120,72 138,110' fill='%23ffffff' opacity='0.08'/%3E%3Cpolygon points='132,110 150,68 168,110' fill='%23ffffff' opacity='0.08'/%3E%3Cpolygon points='162,110 180,72 198,110' fill='%23ffffff' opacity='0.08'/%3E%3Cpolygon points='192,110 210,74 228,110' fill='%23ffffff' opacity='0.08'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: 220px 120px;
+  opacity: 0.7;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.controls {
+  display: block;
+  margin: 18px 0 22px;
+}
+
+.controls--under .search-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.search-bar input[type="search"] {
+  width: 520px;
+  max-width: 92%;
+  border-radius: 999px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.search-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.generation-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.gen-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  min-width: 34px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.82);
+  background: transparent;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.gen-button:hover,
+.gen-button.active {
+  background: rgba(255,255,255,0.16);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.search-actions select {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+}
+
+/* Improve select dropdown readability */
+select, .search-actions select {
+  color: var(--text);
+}
+select option {
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg-soft), var(--bg));
+}
+/* Some browsers ignore option background but color helps */
+select::-ms-expand { display: none; }
+
+
+.pokedex-panel {
+  margin-bottom: 18px;
+}
+
+.pokedex-screen {
+  padding: 18px 20px 20px;
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, #0f2d64 0%, #0c1d3e 100%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.pokedex-screen::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  width: 70px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  filter: blur(0.5px);
+  pointer-events: none;
+}
+
+.pokedex-screen::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.18);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.pokedex-screen__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #fffcdc;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+.pokedex-screen__label::after {
+  content: "READY";
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  color: rgba(255,255,255,0.75);
+  margin-left: 10px;
+}
+
+.pokedex-screen__icon {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f8f8f8'/%3E%3Cstop offset='1' stop-color='%23dfe6ed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fff' stroke='%23092c66' stroke-width='4'/%3E%3Cpath d='M4 32h56' stroke='%23092c66' stroke-width='6'/%3E%3Cpath d='M32 4a28 28 0 0 0 0 56' fill='%23d92c2c'/%3E%3Ccircle cx='32' cy='32' r='12' fill='url(%23g)' stroke='%23092c66' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23092c66'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+}
+
+.pokedex-display {
+  border-radius: 24px;
+  padding: 18px;
+  background: linear-gradient(180deg, rgba(10, 28, 50, 0.95) 0%, rgba(6, 14, 30, 0.98) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 20px 30px rgba(0, 0, 0, 0.30);
+  transition: background 240ms ease, box-shadow 240ms ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.pokedex-screen[data-generation="2"] .pokedex-display {
+  background: linear-gradient(160deg, #0f2d64, #0c1d3e);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.pokedex-display::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: translateY(-100%);
+  animation: scanLine 2.7s linear infinite;
+  pointer-events: none;
+}
+
+.pokedex-display::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.pokedex-display__content {
+  min-height: 220px;
+  border-radius: 16px;
+  padding: 16px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.pokedex-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  color: #dce8ff;
+}
+
+.pokedex-empty__circle {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 8px solid rgba(255, 255, 255, 0.22);
+  background: radial-gradient(circle, rgba(255, 204, 1, 0.35), rgba(255, 255, 255, 0.06));
+  animation: pulseRing 1.6s ease-in-out infinite;
+}
+
+.pokedex-card {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  color: white;
+  animation: enterCard 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pokedex-card img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+}
+
+.pokedex-card h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  text-transform: capitalize;
+}
+
+.pokedex-card p {
+  margin: 4px 0 0;
+  color: #dbe7ff;
+  line-height: 1.5;
+}
+
+.pokedex-card__meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.pokedex-card__id {
+  display: inline-flex;
+  width: fit-content;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgba(8, 15, 28, 0.86);
+  color: #7fffd4;
+  font-family: "Courier New", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.status-bar__dots {
+  display: flex;
+  gap: 5px;
+}
+
+.status-bar__dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7fffd4;
+  animation: blinkDot 1s infinite;
+}
+
+.status-bar__dots span:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+.status-bar__dots span:nth-child(3) {
+  animation-delay: 360ms;
+}
+
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  border-radius: 18px;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.28);
+  cursor: pointer;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 180ms ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 26px 48px rgba(0,0,0,0.32);
+  border-color: rgba(255,255,255,0.08);
+}
+
+.card .poke-name {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.card .poke-image {
+  max-height: 160px;
+  width: 100%;
+  object-fit: contain;
+}
+
+.card .type-row { margin-top: 10px; }
+
+/* Artwork background behind Pokémon to add vivid colors */
+.artwork {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0 8px;
+}
+.artwork-bg {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 24px;
+  z-index: 0;
+  filter: blur(8px) saturate(105%);
+  transform: scale(1.05);
+  background-color: rgba(255, 255, 255, 0.16);
+  background-image:
+    linear-gradient(90deg, rgba(255,255,255,0.16) 0 4px, transparent 4px 8px),
+    linear-gradient(180deg, rgba(255,255,255,0.16) 0 4px, transparent 4px 8px),
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.24), transparent 8%),
+    radial-gradient(circle at 72% 70%, rgba(255,255,255,0.12), transparent 10%);
+  background-size: 16px 16px, 16px 16px, 100% 100%, 100% 100%;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 14px 30px rgba(27, 72, 135, 0.16);
+}
+.artwork img {
+  position: relative;
+  z-index: 1;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.poke-id {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.poke-name {
+  margin: 0 0 10px;
+  text-transform: capitalize;
+}
+
+.poke-image {
+  width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+  margin: 8px 0 12px;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.28));
+}
+
+.type-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.type-badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.status {
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 7, 16, 0.72);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  position: relative;
+  width: min(700px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #112647, #091221);
+  box-shadow: var(--shadow);
+  animation: popIn 260ms ease;
+}
+
+.close-btn {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  border: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: white;
+  cursor: pointer;
+  font-size: 1.4rem;
+}
+
+.modal-head {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-head img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28));
+}
+
+.modal-title {
+  margin: 0 0 6px;
+  text-transform: capitalize;
+  font-size: 2rem;
+}
+
+.modal-meta {
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.stats-list {
+  display: grid;
+  gap: 10px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.stat-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-3));
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseRing {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes rotateRing {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatCard {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes barPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scaleX(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.05);
+  }
+}
+
+@keyframes enterCard {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scanLine {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes blinkDot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .modal-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .featured-content {
+    grid-template-columns: 1fr;
+  }
+
+  .pokedex-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+}

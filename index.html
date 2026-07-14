@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokédex Gen 1‑9</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ecf5ff'/%3E%3Cstop offset='1' stop-color='%2396c0f6'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23082866'/%3E%3Cstop offset='1' stop-color='%230d4a98'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23a)' stroke='url(%23b)' stroke-width='4'/%3E%3Cpath d='M4 50h92' stroke='url(%23b)' stroke-width='10'/%3E%3Cpath d='M50 4a46 46 0 0 0 0 92' fill='%23d92c2c'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23ffffff' stroke='url(%23b)' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23082866'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="bootScreen" class="boot-screen" aria-hidden="true">
+      <div class="boot-screen__core">
+        <div class="boot-screen__ring"></div>
+        <div class="boot-screen__text">POKÉDEX ONLINE</div>
+      </div>
+    </div>
+
+    <div class="app-shell">
+
+      <main>
+        <div id="status" class="status">Carregando Pokémon...</div>
+        <section class="pokedex-panel" aria-label="Resumo da Pokédex">
+          <div id="pokedexConsole" class="pokedex-screen">
+            <div class="pokedex-screen__label"><span class="pokedex-screen__icon"></span>Pokédex</div>
+            <div class="pokedex-display">
+              <div id="pokedexDisplay" class="pokedex-display__content">
+                <div class="pokedex-empty">
+                  <div class="pokedex-empty__circle"></div>
+                  <p>Selecione um Pokémon<br />para ver seu perfil aqui.</p>
+                </div>
+              </div>
+            </div>
+            <div class="status-bar">
+              <span id="statusBarMode">GEN 1</span>
+              <span>SYS OK</span>
+              <div class="status-bar__dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search and filters placed under the Pokédex display -->
+        <section class="controls controls--under" aria-label="Pesquisar Pokémon">
+          <div class="search-bar">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Buscar por nome ou número..."
+              aria-label="Buscar Pokémon"
+            />
+            <div class="search-actions">
+              <div class="generation-buttons" role="group" aria-label="Selecione a geração">
+                <button type="button" class="gen-button active" data-gen="all">ALL</button>
+                <button type="button" class="gen-button" data-gen="1">1</button>
+                <button type="button" class="gen-button" data-gen="2">2</button>
+                <button type="button" class="gen-button" data-gen="3">3</button>
+                <button type="button" class="gen-button" data-gen="4">4</button>
+                <button type="button" class="gen-button" data-gen="5">5</button>
+                <button type="button" class="gen-button" data-gen="6">6</button>
+                <button type="button" class="gen-button" data-gen="7">7</button>
+                <button type="button" class="gen-button" data-gen="8">8</button>
+                <button type="button" class="gen-button" data-gen="9">9</button>
+              </div>
+              <select id="generationFilter" aria-label="Selecione a geração" hidden>
+                <option value="all" selected>Todas as gerações</option>
+                <option value="1">Geração 1</option>
+                <option value="2">Geração 2</option>
+                <option value="3">Geração 3</option>
+                <option value="4">Geração 4</option>
+                <option value="5">Geração 5</option>
+                <option value="6">Geração 6</option>
+                <option value="7">Geração 7</option>
+                <option value="8">Geração 8</option>
+                <option value="9">Geração 9</option>
+              </select>
+              <select id="typeFilter" aria-label="Filtrar por tipo">
+                <option value="all">Todos os tipos</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section id="pokemonGrid" class="pokemon-grid" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <button id="closeModal" class="close-btn" aria-label="Fechar detalhes">×</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <script src="js/pokedex-utils.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
